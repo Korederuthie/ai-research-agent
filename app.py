@@ -102,7 +102,7 @@ if st.button(
                 "🔎 Agent is researching and analysing..."
             ):
 
-                report, telemetry = run_research_agent(
+                report = run_research_agent(
                     research_question,
                     st.session_state.thread_id,
                 )
@@ -110,7 +110,7 @@ if st.button(
                 # Save report and telemetry so they remain
                 # available after Streamlit reruns
                 st.session_state.report = report
-                st.session_state.telemetry = telemetry
+            
 
                 # New research requires fresh human review
                 st.session_state.approval_status = "Pending"
@@ -135,7 +135,6 @@ if st.button(
 if st.session_state.report is not None:
 
     report = st.session_state.report
-    telemetry = st.session_state.telemetry
 
     st.divider()
 
