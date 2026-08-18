@@ -31,11 +31,6 @@ if "report" not in st.session_state:
     st.session_state.report = None
 
 
-# Stores execution telemetry
-if "telemetry" not in st.session_state:
-    st.session_state.telemetry = None
-
-
 # Stores human approval decision
 if "approval_status" not in st.session_state:
     st.session_state.approval_status = "Pending"
@@ -107,10 +102,9 @@ if st.button(
                     st.session_state.thread_id,
                 )
 
-                # Save report and telemetry so they remain
-                # available after Streamlit reruns
+                # Save report so it remains available
+                # after Streamlit reruns
                 st.session_state.report = report
-            
 
                 # New research requires fresh human review
                 st.session_state.approval_status = "Pending"
@@ -142,10 +136,10 @@ if st.session_state.report is not None:
 
 
     # ========================================================
-    # RESEARCH ACTIVITY / MODEL-GENERATED PROCESS SUMMARY
+    # RESEARCH ACTIVITY
     # ========================================================
 
-    if report.research_trace:
+    if getattr(report, "research_trace", None):
 
         st.subheader("Research Activity")
 
@@ -155,56 +149,6 @@ if st.session_state.report is not None:
 
         for step in report.research_trace:
             st.write(f"✓ {step}")
-
-        st.divider()
-
-
-    # ========================================================
-    # EXECUTION TELEMETRY
-    # ========================================================
-
-    if telemetry is not None:
-
-        st.subheader("Execution Metrics")
-
-        st.caption(
-            "Application-level metrics recorded during execution."
-        )
-
-        metric1, metric2, metric3, metric4 = st.columns(4)
-
-        with metric1:
-
-            st.metric(
-                "Execution Time",
-                f"{telemetry.execution_time_seconds:.2f}s"
-            )
-
-        with metric2:
-
-            st.metric(
-                "Sources Returned",
-                telemetry.sources_returned
-            )
-
-        with metric3:
-
-            st.metric(
-                "Blocked Results",
-                telemetry.blocked_results
-            )
-
-        with metric4:
-
-            st.metric(
-                "Average Authority",
-                f"{telemetry.average_authority_score:.1f}/5"
-            )
-
-        st.write(
-            f"**Execution Status:** "
-            f"{telemetry.status.title()}"
-        )
 
         st.divider()
 
